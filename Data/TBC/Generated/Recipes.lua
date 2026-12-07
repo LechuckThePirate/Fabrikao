@@ -14,7 +14,7 @@ local _, ns = ...
 -- npcs[npcID] = { map id, x, y } where a vendor or trainer stands (x and y in percent of the map), for waypoints
 -- source codes: 1 crafted, 2 drop, 3 PvP, 4 quest, 5 vendor, 6 trainer, 16 gathered, 21 salvaged
 ns.RECIPE_DATA = {
-    generated = "2026-11-30",
+    generated = "2026-12-07",
     recipes = {
         [818] = {s=185,n="Basic Campfire",m={{4470,1}},c={1,25,50,75}},
         [2149] = {s=165,n="Handstitched Leather Boots",p={2302,1,1},m={{2318,2},{2320,1}},c={1,40,55,70}},
@@ -4085,7 +4085,7 @@ ns.RECIPE_DATA = {
         [23563] = {c={{s=164,n="Nether Chain Shirt",i=34529}}},
         [23564] = {c={{s=164,n="Twisting Nether Chain Shirt",i=34530}}},
         [23571] = {c={{s=171,n="Transmute: Primal Might",i=29688}}},
-        [23572] = {v={{id=18525,n="G'eras",z={3703},g=16000}},d={{id=18433,n="Omor the Unscarred (1)",lo=72,hi=72,pm=10000},{id=18607,n="Keli'dan the Breaker (1)",lo=72,hi=72,pm=10000},{id=19894,n="Quagmirran (1)",lo=72,hi=72,pm=10000},{id=20184,n="The Black Stalker (1)",lo=72,hi=72,pm=10000},{id=20266,n="Nexus-Prince Shaffar (1)",lo=72,hi=72,pm=10000},{id=20306,n="Exarch Maladaar (1)",lo=72,hi=72,pm=10000},{id=20531,n="Epoch Hunter (1)",lo=72,hi=72,pm=10000},{id=20597,n="Warchief Kargath Bladefist (1)",lo=72,hi=72,pm=10000}}},
+        [23572] = {v={{id=18525,n="G'eras",z={3703}}},d={{id=18433,n="Omor the Unscarred (1)",lo=72,hi=72,pm=10000},{id=18607,n="Keli'dan the Breaker (1)",lo=72,hi=72,pm=10000},{id=19894,n="Quagmirran (1)",lo=72,hi=72,pm=10000},{id=20184,n="The Black Stalker (1)",lo=72,hi=72,pm=10000},{id=20266,n="Nexus-Prince Shaffar (1)",lo=72,hi=72,pm=10000},{id=20306,n="Exarch Maladaar (1)",lo=72,hi=72,pm=10000},{id=20531,n="Epoch Hunter (1)",lo=72,hi=72,pm=10000},{id=20597,n="Warchief Kargath Bladefist (1)",lo=72,hi=72,pm=10000}}},
         [23573] = {c={{s=186,n="Smelt Hardened Adamantite",i=29686}}},
         [23676] = {d={{id=17200,n="Moongraze Stag",z={3524},lo=5,hi=6,pm=9959},{id=17201,n="Moongraze Buck",z={3524,3557},lo=7,hi=8,pm=9866}}},
         [23781] = {v={{id=19575,n="Qiff",z={3523},g=2000},{id=19661,n="Viggz Shinesparked",z={3703},g=2000},{id=20981,n="Dealer Najeeb",z={3523},g=2000},{id=21112,n="Bossi Pentapiston",z={3522},g=2000,f="A"}},c={{s=202,n="Elemental Blasting Powder",i=30303}}},
@@ -4150,7 +4150,7 @@ ns.RECIPE_DATA = {
         [29539] = {k={{id=19784,n="Coilskar Cobra",z={3520},lo=68,hi=68,pm=1000},{id=23020,n="Shadow Serpent",z={3520},lo=69,hi=70,pm=1000},{id=23026,n="Twilight Serpent",z={3518},lo=69,hi=70,pm=1000}}},
         [29547] = {k={{id=23834,n="Amani Dragonhawk",z={3805},lo=70,hi=70,pm=2500},{id=20502,n="Eclipsion Dragonhawk",z={3520},lo=67,hi=68,pm=2000},{id=20673,n="Swiftwing Shredder",z={3523},lo=68,hi=69,pm=2000},{id=20749,n="Scalewing Serpent",z={3522},lo=66,hi=67,pm=2000},{id=21123,n="Felsworn Scalewing",z={3522},lo=66,hi=67,pm=2000}}},
         [29548] = {k={{id=15689,n="Netherspite",z={3457},lo=70,hi=70,pm=4000},{id=18692,n="Hemathion",z={3522},lo=68,hi=68,pm=3000},{id=18877,n="Nether Drake",z={3523},lo=68,hi=69,pm=3000},{id=20021,n="Nether Whelp",z={3522},lo=67,hi=67,pm=3000},{id=20332,n="Nether Dragon",z={3523},lo=70,hi=70,pm=3000},{id=21004,n="Lesser Nether Drake",z={3522},lo=66,hi=67,pm=3000},{id=21032,n="Dreadwing",z={3522},lo=68,hi=68,pm=3000},{id=21389,n="Maxnar the Ashmaw",z={3522},lo=68,hi=68,pm=3000}}},
-        [30183] = {v={{id=18525,n="G'eras",z={3703},g=20000}},d={{id=19622,n="Kael'thas Sunstrider",z={3845},lo=73,hi=73,pm=10000},{id=21212,n="Lady Vashj",z={3607},lo=73,hi=73,pm=10000},{id=21246,n="Serpentshrine Sporebat",z={3607},lo=71,hi=71,pm=948},{id=21251,n="Underbog Colossus",z={3607},lo=72,hi=72,pm=824},{id=20040,n="Crystalcore Devastator",lo=72,hi=72,pm=423},{id=20041,n="Crystalcore Sentinel",lo=72,hi=72,pm=421},{id=20045,n="Nether Scryer",lo=72,hi=72,pm=373},{id=21229,n="Greyheart Tidecaller",z={3607},lo=71,hi=71,pm=307}}},
+        [30183] = {v={{id=18525,n="G'eras",z={3703}}},d={{id=19622,n="Kael'thas Sunstrider",z={3845},lo=73,hi=73,pm=10000},{id=21212,n="Lady Vashj",z={3607},lo=73,hi=73,pm=10000},{id=21246,n="Serpentshrine Sporebat",z={3607},lo=71,hi=71,pm=948},{id=21251,n="Underbog Colossus",z={3607},lo=72,hi=72,pm=824},{id=20040,n="Crystalcore Devastator",lo=72,hi=72,pm=423},{id=20041,n="Crystalcore Sentinel",lo=72,hi=72,pm=421},{id=20045,n="Nether Scryer",lo=72,hi=72,pm=373},{id=21229,n="Greyheart Tidecaller",z={3607},lo=71,hi=71,pm=307}}},
         [31079] = {c={{s=755,n="Mercurial Adamantite",i=38068}}},
         [31670] = {d={{id=20729,n="Bladespire Ravager",z={3522},lo=67,hi=67,pm=4080},{id=22052,n="Daggermaw Blackhide",z={3522},lo=65,hi=66,pm=3579},{id=20751,n="Daggermaw Lashtail",z={3522},lo=66,hi=67,pm=3445},{id=21124,n="Felsworn Daggermaw",z={3522},lo=67,hi=68,pm=3425},{id=20728,n="Bladespire Raptor",z={3522},lo=65,hi=66,pm=3363}}},
         [31671] = {d={{id=20688,n="Cobalt Serpent (1)",lo=70,hi=71,pm=4500},{id=21123,n="Felsworn Scalewing",z={3522},lo=66,hi=67,pm=3451},{id=20749,n="Scalewing Serpent",z={3522},lo=66,hi=67,pm=3358},{id=19428,n="Cobalt Serpent",z={3791},lo=68,hi=68,pm=3300}}},
@@ -4960,9 +4960,9 @@ ns.RECIPE_DATA = {
         [4366] = {1445,75.1,17.7},
         [4368] = {1445,76.9,17.1},
         [4376] = {1445,32.3,22.3},
-        [4388] = {1445,70.5,55.8},
-        [4389] = {1445,48,37.8},
-        [4390] = {1445,54.8,43.8},
+        [4388] = {1445,45.4,34.2},
+        [4389] = {1445,55.2,62},
+        [4390] = {1445,58.4,58.4},
         [4396] = {1445,53.6,11.4},
         [4398] = {1445,45,34},
         [4399] = {1445,56.4,61.6},

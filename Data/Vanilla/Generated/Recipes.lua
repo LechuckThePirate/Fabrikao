@@ -14,7 +14,7 @@ local _, ns = ...
 -- npcs[npcID] = { map id, x, y } where a vendor or trainer stands (x and y in percent of the map), for waypoints
 -- source codes: 1 crafted, 2 drop, 3 PvP, 4 quest, 5 vendor, 6 trainer, 16 gathered, 21 salvaged
 ns.RECIPE_DATA = {
-    generated = "2026-11-30",
+    generated = "2026-12-07",
     recipes = {
         [818] = {s=185,n="Basic Campfire",m={{4470,1}},c={1,25,50,75}},
         [2149] = {s=165,n="Handstitched Leather Boots",p={2302,1,1},m={{2318,2},{2320,1}},c={1,40,55,70}},
@@ -3895,9 +3895,9 @@ ns.RECIPE_DATA = {
         [4364] = {1445,74.8,15.1},
         [4366] = {1445,75.6,22},
         [4368] = {1445,77.1,19.5},
-        [4388] = {1445,69.3,58.6},
-        [4389] = {1445,53.1,39.3},
-        [4390] = {1445,54.8,43.8},
+        [4388] = {1445,45.4,34.2},
+        [4389] = {1445,55.2,62},
+        [4390] = {1445,58.4,58.4},
         [4396] = {1445,53.6,11.4},
         [4398] = {1445,45,34},
         [4399] = {1445,56.4,61.6},
