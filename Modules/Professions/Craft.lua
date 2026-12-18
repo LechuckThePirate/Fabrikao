@@ -5,7 +5,16 @@ local L = ns.L
 -- "Interface action failed because of an AddOn"), and the secure workaround casts only one at a time. So the addon's "Craft" button opens
 -- that window already on the recipe, the way the game does it for its own alerts and objective tracker (ProfessionsUtil).
 
--- (Classic Era and TBC Anniversary open the window from a secure overlay on the buttons: ns.Craft_Secure / ns.Craft_Prepare, Classic.lua.)
+-- (Classic Era and TBC Anniversary open the window from a secure overlay on the buttons: ns.Craft_Secure / ns.Craft_Prepare, Classic.lua;
+-- every client casts the recipes of the spell book from it.)
+
+-- Recipes no profession window lists: the game casts them from the spell book, so the Craft buttons cast them straight away (the
+-- secure overlay, ns.Craft_Prepare). Blinding Powder is the rogue's, beside the poisons.
+local SPELL_BOOK = { [6510] = true }
+
+function ns.Craft_FromSpellBook(recipeID)
+    return recipeID ~= nil and SPELL_BOOK[recipeID] == true
+end
 
 -- Opens the game's profession window on the profession (not on a recipe). False when there is no way.
 local function openProfession(skillLine)
@@ -21,6 +30,11 @@ end
 -- Opens the profession window with the recipe selected, ready to craft there. \`skillLine\` (the recipe's profession) is the way out
 -- when the game's own helper can't place it. Tells the player when nothing could be opened. Returns whether something was.
 function ns.Craft_Open(recipeID, skillLine)
+    if ns.Craft_FromSpellBook(recipeID) then
+        -- (the overlay casts it; without it, as in combat, there is no window to open it in)
+        ns.Print(L["Cast it from your spell book."])
+        return false
+    end
     if ns.IsClassic() then
         -- the window opens from the secure overlay of the button (ns.Craft_Secure); here the recipe is picked in it
         if ns.Classic_Select(recipeID) then return true end
