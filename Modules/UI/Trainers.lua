@@ -27,7 +27,7 @@ local function newRow()
     row.text:SetJustifyV("TOP")
     row.text:SetWordWrap(true)
     -- (the same actions as the trainers of a recipe's panel, as small icons)
-    row.tomButton = ns.IconButton_Create(row, "pointer", L["Set a TomTom waypoint"], function(npc) return ns.RecipeDetail_Waypoint(npc) end)
+    row.tomButton = ns.IconButton_Create(row, "pointer", ns.RecipeDetail_WaypointTooltip, function(npc) return ns.RecipeDetail_Waypoint(npc) end)
     row.mapButton = ns.IconButton_Create(row, "map", L["View on map"], function(npc) return ns.RecipeDetail_ViewOnMap(npc) end)
     return row
 end
@@ -45,7 +45,7 @@ local function render()
     end
     panel.subtitle:SetText(subtitle)
 
-    local withTomTom = ns.Map_HasTomTom and ns.Map_HasTomTom()
+    local withTomTom = ns.Map_CanGuide and ns.Map_CanGuide()
     local y = 4
     for i, trainer in ipairs(trainers) do
         local row = rows[i] or newRow()

@@ -89,6 +89,71 @@ describe("Map", function()
             assert.are.equal("320 m", ns.Map_FormatDistance(350))
             assert.are.equal("", ns.Map_FormatDistance(nil))
         end)
+
+        it("goes by the server's region when the client says it: meters everywhere but the US, whatever the language", function()
+            _G.GetLocale = function() return "enUS" end -- an English client on a European server
+            _G.GetCurrentRegion = function() return 3 end
+            assert.are.equal("320 m", ns.Map_FormatDistance(350))
+            _G.GetLocale = function() return "esES" end
+            _G.GetCurrentRegion = function() return 1 end -- the US region
+            assert.are.equal("350 yd", ns.Map_FormatDistance(350))
+            _G.GetCurrentRegion = nil
+        end)
+
+        it("the \"Distance units\" preference forces meters or yards", function()
+            ns.char = { distanceUnit = "yd" }
+            _G.GetLocale = function() return "esES" end
+            assert.are.equal("350 yd", ns.Map_FormatDistance(350))
+            assert.is_false(ns.Map_UseMetric())
+            ns.char = { distanceUnit = "m" }
+            _G.GetLocale = function() return "enUS" end
+            assert.are.equal("1.4 km", ns.Map_FormatDistance(1500))
+            ns.char = nil
+        end)
+    end)
+
+    describe("with Navegao!!", function()
+        local calls
+        before_each(function()
+            calls = {}
+            _G.NavegaoAPI = {
+                NavigateTo = function(map, x, y, title) calls[#calls + 1] = { "to", map, x, y, title } return true end,
+                AddStop = function(map, x, y, title) calls[#calls + 1] = { "stop", map, x, y, title } return true end,
+            }
+        end)
+        after_each(function() _G.NavegaoAPI = nil end)
+
+        it("going there plans a route, with the spot as fractions of the map, and not a TomTom waypoint", function()
+            local tomtom = false
+            _G.TomTom = { AddWaypoint = function() tomtom = true end }
+            assert.is_true(ns.Map_HasNavegao())
+            assert.is_true(ns.Map_CanGuide())
+            assert.is_true(ns.Map_GoTo(spot, "Kendor"))
+            assert.are.equal("to", calls[1][1])
+            assert.are.equal(1453, calls[1][2])
+            assert.is_true(math.abs(calls[1][3] - 0.744) < 1e-9)
+            assert.are.equal("Kendor", calls[1][5])
+            assert.is_false(tomtom)
+        end)
+
+        it("as a stop, it goes at the end of the route", function()
+            assert.is_true(ns.Map_GoTo(spot, "Kendor", true))
+            assert.are.equal("stop", calls[1][1])
+        end)
+
+        it("when Navegao says no (or fails), TomTom gets the waypoint", function()
+            _G.NavegaoAPI.NavigateTo = function() error("boom") end
+            local tomtom = false
+            _G.TomTom = { AddWaypoint = function() tomtom = true end }
+            assert.is_true(ns.Map_GoTo(spot, "Kendor"))
+            assert.is_true(tomtom)
+        end)
+    end)
+
+    it("without Navegao nor TomTom, nobody can be sent anywhere", function()
+        assert.is_false(ns.Map_HasNavegao())
+        assert.is_false(ns.Map_CanGuide())
+        assert.is_false(ns.Map_GoTo(spot, "Kendor"))
     end)
 
     it("a new waypoint replaces the one set before, so they don't pile up", function()

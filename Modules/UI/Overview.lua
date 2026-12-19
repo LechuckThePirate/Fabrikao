@@ -301,7 +301,7 @@ local function newTrainerRow(content)
     row.where:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -1)
     row.where:SetJustifyH("LEFT")
     row.where:SetWordWrap(false)
-    row.tomButton = ns.IconButton_Create(row, "pointer", L["Set a TomTom waypoint"], function(npc) return ns.RecipeDetail_Waypoint(npc) end)
+    row.tomButton = ns.IconButton_Create(row, "pointer", ns.RecipeDetail_WaypointTooltip, function(npc) return ns.RecipeDetail_Waypoint(npc) end)
     row.mapButton = ns.IconButton_Create(row, "map", L["View on map"], function(npc) return ns.RecipeDetail_ViewOnMap(npc) end)
     -- with Completao!! (the icon is its own): the quest, there
     row.questButton = ns.IconButton_Create(row, "quest", L["View Quest"], function(npc) return ns.Quests_Show(npc.questID) end)
@@ -545,7 +545,7 @@ function layoutLearn()
         total = total + learner.count
     end
     q.title:SetText(("%s (%d)"):format(L["You can learn"], total))
-    local withTomTom = ns.Map_HasTomTom and ns.Map_HasTomTom()
+    local withTomTom = ns.Map_CanGuide and ns.Map_CanGuide()
 
     -- a title with a line under it
     local function section(text)

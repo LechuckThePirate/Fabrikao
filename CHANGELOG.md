@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New: works with Navegao!! (optional): the waypoint icon of a trainer, vendor or creature plans a route there, flights and hearthstone included; shift-click adds it as one more stop. Without Navegao it sets the TomTom waypoint as before.
+- New: "Distance units" in the preferences, as in Completao!!: automatic (meters, except yards on US servers), or meters or yards always. Before, it went by the game's language only.
+
 ## 0.9.1
 
 - Fix: on WoW Forever, since the game stopped giving the realm name, "Consolidate alts" left out the alts that had not logged in since, and could list the character you play, or an alt, twice. An unknown realm now goes with any: all your characters are together again, each once, from its newest copy.
