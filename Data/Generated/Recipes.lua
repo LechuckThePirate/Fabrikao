@@ -14,7 +14,7 @@ local _, ns = ...
 -- npcs[npcID] = { map id, x, y } where a vendor or trainer stands (x and y in percent of the map), for waypoints
 -- source codes: 1 crafted, 2 drop, 3 PvP, 4 quest, 5 vendor, 6 trainer, 16 gathered, 21 salvaged
 ns.RECIPE_DATA = {
-    generated = "2026-11-22",
+    generated = "2026-12-19",
     recipes = {
         [818] = {s=185,n="Basic Campfire",c={0,25,50,75},l=25,m={{4470,1}}},
         [2149] = {s=165,n="Handstitched Leather Boots",c={1,40,55,70},p={2302,1,1},m={{2318,2},{2320,1}}},
@@ -310,6 +310,7 @@ ns.RECIPE_DATA = {
         [6499] = {s=185,n="Boiled Clams",c={50,90,110,130},p={5525,1,1},m={{5503,1},{159,1}},k={6},g=100},
         [6500] = {s=185,n="Goblin Deviled Clams",c={125,165,185,205},p={5527,1,1},m={{5504,1},{2692,1}},k={6},g=300},
         [6501] = {s=185,n="Clam Chowder",c={90,130,150,170},p={5526,1,1},m={{5503,1},{1179,1},{2678,1}},k={5},i=5528},
+        [6510] = {s=40,n="Blinding Powder",c={170,0,0,0},p={5530,3,3},m={{3818,1}},k={6}},
         [6517] = {s=164,n="Pearl-handled Dagger",c={110,115,130,145},p={5540,1,1},m={{2841,6},{3466,1},{5498,2},{3478,2}},k={6},g=800},
         [6518] = {s=164,n="Iridescent Hammer",c={115,145,160,175},p={5541,1,1},m={{2841,10},{3466,1},{5500,1},{3478,2},{2319,2}},k={2},i=5543},
         [6521] = {s=197,n="Pearl-clasped Cloak",c={90,95,112,130},p={5542,1,1},m={{2997,3},{2321,2},{5498,1}},k={6},g=400},
