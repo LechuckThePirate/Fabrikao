@@ -220,11 +220,12 @@ local function newCraftRow(content)
             GameTooltip:AddLine(L["Log in with that character to craft it."], 0.7, 0.7, 0.7)
         else
             GameTooltip:AddLine(L["%d possible with your bags"]:format(craft.craftable), 0.7, 0.7, 0.7)
-            GameTooltip:AddLine(L["Click to open it in the profession window"], 1, 0.82, 0)
+            GameTooltip:AddLine(ns.Craft_FromSpellBook(craft.recipe.id) and L["Click to craft it"]
+                or L["Click to open it in the profession window"], 1, 0.82, 0)
         end
         GameTooltip:Show()
     end)
-    ns.Craft_Secure(b) -- (Classic clients only)
+    ns.Craft_Secure(b) -- (Classic; on Forever, only for the recipes cast from the spell book)
     return b
 end
 

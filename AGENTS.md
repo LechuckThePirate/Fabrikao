@@ -154,6 +154,7 @@ and the two Craft buttons, each behind `ns.IsClassic()`):
 - **Craft** opens the profession window by casting its spell, which only secure code may do: `ns.Craft_Secure(button)` puts a transparent
   `SecureActionButtonTemplate` over the button and `ns.Craft_Prepare(button, recipeID, skillLine)` sets its `spell` attribute (out of combat only);
   after the cast, `PostClick` calls `ns.Craft_Open`, which picks the recipe in the window (`ns.Classic_Select`). Mining opens with Smelting.
+  A recipe no window lists, cast from the spell book (`ns.Craft_FromSpellBook`: Blinding Powder, 6510), is cast by the overlay itself, on every client (Forever shows the overlay only for those).
   Casting the spell while its window is open closes it, so `PreClick` clears the `type` attribute when that profession's window is already up (out of combat).
   **Not verified in game yet**: whether the cast opens the window from the overlay, and whether `GetTradeSkillRecipeLink` returns `enchant:ID` on both
   clients; `/fab probe` prints what each client answers (skill rows, windows, APIs, recipes saved from the windows).
