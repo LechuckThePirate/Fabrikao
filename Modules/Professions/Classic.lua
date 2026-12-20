@@ -9,7 +9,8 @@ local _, ns = ...
 --     kept in FabrikaoCharDB.knownRecipes (IsPlayerSpell / IsSpellKnown are still asked, in case the client answers for them);
 --   * the profession's window opens by casting its spell, which only secure code may do: the Craft buttons get a secure
 --     overlay (ns.Craft_Secure / ns.Craft_Prepare) and Craft.lua picks the recipe once the window is up.
--- None of it runs on Forever: every entry point is behind ns.IsClassic().
+-- None of it runs on Forever: every entry point is behind ns.IsClassic(), but for the secure overlay, which Forever shows for the
+-- recipes cast from the spell book.
 
 -- the spell that opens each profession's window (and so has its name), by skill line. Mining opens with Smelting.
 local OPEN_SPELL = {
@@ -413,9 +414,9 @@ local function windowOpenFor(skill, recipeID)
 end
 
 -- Puts a transparent secure button over `button` that casts the profession's spell (which opens its window) and then asks
--- Craft.lua to pick the recipe. It does nothing until ns.Craft_Prepare tells it what to open. Only on the classic clients.
+-- Craft.lua to pick the recipe; for a recipe cast from the spell book (ns.Craft_FromSpellBook) it casts the recipe itself. It does
+-- nothing until ns.Craft_Prepare tells it what to cast. Forever gets it too, but only ever shows it for the spell book's recipes.
 function ns.Craft_Secure(button)
-    if not ns.IsClassic() then return nil end
     if button.secure then return button.secure end
     local secure = CreateFrame("Button", nil, button, "SecureActionButtonTemplate")
     secure:SetAllPoints(button)
@@ -434,6 +435,7 @@ function ns.Craft_Secure(button)
     -- casting the spell while its window is open closes it: then the click only picks the recipe (out of combat: the attribute is locked in it)
     secure:SetScript("PreClick", function(self)
         if InCombatLockdown and InCombatLockdown() then return end
+        if ns.Craft_FromSpellBook(self.recipeID) then self:SetAttribute("type", "spell") return end
         local open = self.recipeID and windowOpenFor(self.skillLine, self.recipeID)
         self:SetAttribute("type", not open and "spell" or nil)
     end)
@@ -442,21 +444,26 @@ function ns.Craft_Secure(button)
         local onDown = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown") and true or false
         if down ~= nil and (down and true or false) ~= onDown then return end
         local recipeID, skill = self.recipeID, self.skillLine
-        if recipeID then C_Timer.After(0.3, function() ns.Craft_Open(recipeID, skill) end) end
+        if recipeID and not ns.Craft_FromSpellBook(recipeID) then C_Timer.After(0.3, function() ns.Craft_Open(recipeID, skill) end) end
     end)
     secure:Hide()
     button.secure = secure
     return secure
 end
 
--- What a click on the button's secure overlay opens: the window of the recipe's profession (changed out of combat only: the game
--- locks the attributes of secure buttons in combat).
+-- What a click on the button's secure overlay casts: the recipe itself when it is cast from the spell book, else (Classic) the spell
+-- that opens the window of the recipe's profession (changed out of combat only: the game locks the attributes of secure buttons in combat).
 function ns.Craft_Prepare(button, recipeID, skillLine)
     local secure = button and button.secure
     if not secure then return end
     secure.recipeID, secure.skillLine = recipeID, skillLine
     if InCombatLockdown and InCombatLockdown() then return end
-    local spell = recipeID and openSpellName(skillLine)
+    local spell
+    if ns.Craft_FromSpellBook(recipeID) then
+        spell = spellName(recipeID) or recipeID
+    elseif recipeID and ns.IsClassic() then
+        spell = openSpellName(skillLine)
+    end
     secure:SetAttribute("spell", spell)
     if spell then secure:Show() else secure:Hide() end
 end
