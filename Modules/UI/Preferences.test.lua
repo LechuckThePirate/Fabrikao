@@ -92,6 +92,37 @@ describe("Preferences", function()
         assert.matches("Auctionator found", frame.prices._text)
     end)
 
+    it("distance units: automatic by default, and a click goes to meters, yards and back (the menu in the game)", function()
+        _G.GetLocale = function() return "esES" end
+        ns.Prefs_Toggle()
+        local unit = _G.FabrikaoPreferencesFrame.unitButton
+        assert.are.equal("Distance units: Automatic (Meters)", unit:GetText())
+        click(unit)
+        assert.are.equal("m", ns.char.distanceUnit)
+        assert.are.equal("Distance units: Meters", unit:GetText())
+        click(unit)
+        assert.are.equal("yd", ns.char.distanceUnit)
+        assert.are.equal("Distance units: Yards", unit:GetText())
+        click(unit)
+        assert.is_nil(ns.char.distanceUnit)
+        _G.GetLocale = function() return WowMock.locale or "enUS" end
+    end)
+
+    it("distance units: the game's menu has a radio each", function()
+        local picked
+        _G.MenuUtil = { CreateContextMenu = function(_, generator)
+            local radios = {}
+            generator(nil, { CreateRadio = function(_, text, _, onPick) radios[#radios + 1] = { text = text, pick = onPick } end })
+            picked = radios
+        end }
+        ns.Prefs_Toggle()
+        click(_G.FabrikaoPreferencesFrame.unitButton)
+        _G.MenuUtil = nil
+        assert.are.equal(3, #picked)
+        picked[3].pick()
+        assert.are.equal("yd", ns.char.distanceUnit)
+    end)
+
     describe("the buttons", function()
         it("reset the window's place and size", function()
             ns.UI_Toggle()

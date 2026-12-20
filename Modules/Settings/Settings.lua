@@ -13,6 +13,7 @@ ns.DEFAULTS = {
 
 local SWITCHABLE = {
     quiet = true, minimap = true, view = true, scale = true, useAlts = true, consolidateAlts = true,
+    distanceUnit = true, -- "m" | "yd"; nil (the default) goes by the server's region
 }
 
 local function deepCopy(value)

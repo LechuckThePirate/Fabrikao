@@ -1,7 +1,7 @@
 # Fabrikao!! — agent guide
 
 World of Warcraft professions addon (name: "Fabrikao" ~ Spanish "fabricar", to craft). CurseForge summary: "Your professions companion: browse recipes, plan what to craft, and find out where to get every recipe and ingredient."
-Features (built, see CHANGELOG.md): professions window, every recipe known or not with filters, table and detailed views, recipe panel, global search, trainers/vendors/creatures on the map, optional Embolsao, Auctionator and TomTom integrations (the maintainer adds ideas as they come). Runs on three clients: **WoW Forever** (`Fabrikao.toc`, interface 16001), **Classic Era** (`Fabrikao_Vanilla.toc`) and **TBC Anniversary** (`Fabrikao_TBC.toc`). Forever is the retail engine; the other two have the old professions API (see "Classic Era and TBC Anniversary"). **Never break Forever**: every Classic path sits behind `ns.IsClassic()`.
+Features (built, see CHANGELOG.md): professions window, every recipe known or not with filters, table and detailed views, recipe panel, global search, trainers/vendors/creatures on the map, optional Embolsao, Auctionator, Navegao and TomTom integrations (the maintainer adds ideas as they come). Runs on three clients: **WoW Forever** (`Fabrikao.toc`, interface 16001), **Classic Era** (`Fabrikao_Vanilla.toc`) and **TBC Anniversary** (`Fabrikao_TBC.toc`). Forever is the retail engine; the other two have the old professions API (see "Classic Era and TBC Anniversary"). **Never break Forever**: every Classic path sits behind `ns.IsClassic()`.
 Public repo `LechuckThePirate/Fabrikao` (branch `master`), GPLv3, CurseForge project id 1733457. Siblings with the
 same conventions: `Completao` (the original template), `Embolsao` and `Aggreao`, under `D:\Source\WowAddons\`.
 
@@ -48,12 +48,13 @@ Addon files at the repo root, packaged as the folder `Fabrikao` (`.pkgmeta`):
   under it the trainers and vendors that teach it (`ns.Recipes_Teachers`, from `RecipeDB_Where`; a rank's are the profession's
   `ns.RecipeDB_Trainers`) with the map and waypoint icons, and a right click opens the recipe's panel; what is under the groups, the ranks
   and the recipes is folded until opened (`ns.char.folded[kind][key] == false` means opened);
+  `Modules/Map/Map.lua` — the world map pin, distances (`ns.Map_FormatDistance`, the `distanceUnit` preference: "m" / "yd" / nil = by the server's region, as Completao) and sending the character somewhere (`ns.Map_GoTo`: a route with Navegao!! through `NavegaoAPI`, shift-click a stop; else a TomTom waypoint; never reference `NavegaoAPI` anywhere else);
   `Modules/UI/IconButton.lua` — the small map / waypoint / quest icon buttons of an NPC (`Icons/Map.png`, `Icons/Pointer.png`, drawn by
   `tools/make_icons.mjs`); `Modules/UI/AutoScroll.lua` — a scroll frame whose bar is only there when the content is taller than it
   (`ns.AutoScroll_Create` / `_SetHeight`; the recipe list and the side panels do the same); `Modules/UI/Trainers.lua` — the panel of a profession's trainers, nearest first, with map and TomTom buttons (`ns.RecipeDB_Trainers`; the "Trainers"
   button of the recipes page; it takes the place of a recipe's panel); `Modules/UI/RecipeDetail.lua` — the panel of a recipe that opens next to the window (a click on an ingredient opens, under it, where to
   get it: `ns.RecipeDB_ReagentWhere`, with the map and waypoint buttons of the vendors and creatures)
-  on a click (`ns.RecipeDetail_Build` makes its content as data, `_Show`/`_Hide` the frame); `Modules/UI/Preferences.lua` — the gear's window (view, scale, resets)
+  on a click (`ns.RecipeDetail_Build` makes its content as data, `_Show`/`_Hide` the frame); `Modules/UI/Preferences.lua` — the gear's window (view, scale, distance units, resets)
 - `Modules/Professions/` — `Professions.lua` (the character's professions, ordered: primary, First Aid, Cooking, Fishing; `Professions_Notice` is what is said beside a profession (the rank to train, or, for Poisons, how many can be learned);
   `Professions_Mine` adds Poisons (skill line 40, the rogue's spell 2842, skill five a level) for a rogue, listed with the primary
   professions; `Professions_NextRank` says which rank a trainer can teach it now: skill within 25 of the

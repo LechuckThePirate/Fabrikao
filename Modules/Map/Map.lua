@@ -5,7 +5,12 @@ local ADDON, ns = ...
 --   ns.Map_HasTomTom()     is TomTom installed?
 --   ns.Map_TomTom(spot, title)  sets a TomTom waypoint (with its arrow) at the spot
 --   ns.Map_Distance(spot)  yards from the character to the spot, nil when that can't be told (another continent, no position)
---   ns.Map_FormatDistance(yards)  "350 yd" or "350 m" (meters except in the English locales)
+--   ns.Map_UseMetric()     whether distances read in meters (the "Distance units" preference, else by the server's region)
+--   ns.Map_FormatDistance(yards)  "350 yd" or "350 m"
+--   ns.Map_HasNavegao()    is Navegao!! (the sibling sat-nav addon) installed?
+--   ns.Map_Navigate(spot, title, asStop)  a Navegao route to the spot (or, with asStop, one more stop at the end of the route)
+--   ns.Map_CanGuide()      can the character be sent somewhere: Navegao or TomTom
+--   ns.Map_GoTo(spot, title, asStop)  sends the character there: a Navegao route when it is installed, else a TomTom waypoint
 
 local pinState, pinHolder
 
@@ -111,11 +116,23 @@ function ns.Map_Distance(spot)
     return d
 end
 
+-- The game gives distances in yards. They are shown in meters except in the US region (as the game does with its own waypoint,
+-- and as TomTom and Completao!! do); where the client can't tell the region, by its language (US and UK English read in yards).
+-- The preferences' "Distance units" forces one: ns.char.distanceUnit = "yd" | "m"; nil is automatic.
 local YARD = 0.9144
+local REGION_US = 1
+function ns.Map_UseMetric()
+    local unit = ns.char and ns.char.distanceUnit
+    if unit then return unit == "m" end
+    local region = GetCurrentRegion and GetCurrentRegion()
+    if region and region > 0 then return region ~= REGION_US end
+    local locale = GetLocale and GetLocale() or "enUS"
+    return locale ~= "enUS" and locale ~= "enGB"
+end
+
 function ns.Map_FormatDistance(yards)
     if not yards then return "" end
-    local locale = GetLocale and GetLocale() or "enUS"
-    local metric = locale ~= "enUS" and locale ~= "enGB"
+    local metric = ns.Map_UseMetric()
     local d = metric and yards * YARD or yards
     local small, big = metric and "%d m" or "%d yd", metric and "%.1f km" or "%.1fk yd"
     return d < 1000 and small:format(math.floor(d)) or big:format(d / 1000)
@@ -136,4 +153,29 @@ function ns.Map_TomTom(spot, title)
         title = title, from = "Fabrikao", persistent = false, minimap = true, world = true, crazy = true,
     })
     return true
+end
+
+-- Navegao!! (optional, a sibling addon: a sat-nav with flights and hearthstone) through its public API, `NavegaoAPI` (spots as a
+-- uiMapID and x, y from 0 to 1). Never reference NavegaoAPI anywhere else.
+function ns.Map_HasNavegao()
+    local api = _G.NavegaoAPI
+    return type(api) == "table" and type(api.NavigateTo) == "function"
+end
+
+function ns.Map_Navigate(spot, title, asStop)
+    if not (spot and spot.map and ns.Map_HasNavegao()) then return false end
+    local api = _G.NavegaoAPI
+    local call = asStop and type(api.AddStop) == "function" and api.AddStop or api.NavigateTo
+    local ok, done = pcall(call, spot.map, spot.x / 100, spot.y / 100, title)
+    return ok and done ~= false
+end
+
+function ns.Map_CanGuide()
+    return ns.Map_HasNavegao() or ns.Map_HasTomTom()
+end
+
+-- Navegao first; TomTom when it isn't there or says no.
+function ns.Map_GoTo(spot, title, asStop)
+    if ns.Map_HasNavegao() and ns.Map_Navigate(spot, title, asStop) then return true end
+    return ns.Map_TomTom(spot, title)
 end

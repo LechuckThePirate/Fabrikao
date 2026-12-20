@@ -4,7 +4,7 @@ local ADDON, ns = ...
 -- of them per row, so they are 22 pixels).
 --   ns.IconButton_Create(parent, kind, tooltip, action) -> a button. kind: "map" (a folded map with a pin), "pointer" (a
 --   navigation arrow) or "quest" (Completao!!'s own icon). Its .npc, set by the row, is what the tooltip names and what
---   `action(npc)` is called with.
+--   `action(npc)` is called with. `tooltip` is a text, or a function that returns the text and a dim hint line.
 --   ns.IconButton_Row(right, top, ...) puts the buttons that are shown in a row from the right edge, in the order given.
 
 local SIZE = 22
@@ -26,8 +26,11 @@ function ns.IconButton_Create(parent, kind, tooltip, action)
     b:SetScript("OnMouseUp", function(self) self.icon:SetAllPoints() end)
     b:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:SetText(tooltip, 1, 1, 1)
+        local text, hint = tooltip, nil
+        if type(tooltip) == "function" then text, hint = tooltip() end
+        GameTooltip:SetText(text, 1, 1, 1)
         if self.npc and self.npc.name then GameTooltip:AddLine(self.npc.name, 1, 0.82, 0) end
+        if hint then GameTooltip:AddLine(hint, 0.6, 0.6, 0.6) end
         GameTooltip:Show()
     end)
     b:SetScript("OnLeave", GameTooltip_Hide)

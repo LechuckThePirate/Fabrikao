@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New: works with Navegao!! (optional): the waypoint icon of a trainer, vendor or creature plans a route there, flights and hearthstone included; shift-click adds it as one more stop. Without Navegao it sets the TomTom waypoint as before.
+- New: "Distance units" in the preferences, as in Completao!!: automatic (meters, except yards on US servers), or meters or yards always. Before, it went by the game's language only.
 - Fix: on WoW Forever, Blinding Powder was missing from the rogue's Poisons. It is listed again, and its Craft button makes it right away (the game casts it from the spell book: no profession window lists it).
 
 ## 0.9.1

@@ -50,9 +50,16 @@ local function holdings(itemID)
     return bags, bank, ns.Inventory_OthersTotal and ns.Inventory_OthersTotal(itemID) or 0
 end
 
--- Sets a TomTom waypoint at the NPC ({ id =, name = }); false when TomTom or its location is missing.
+-- Sends the character to the NPC ({ id =, name = }): a Navegao!! route (shift-click: one more stop on it) or, without Navegao, a
+-- TomTom waypoint; false when neither is there or its location is missing.
 function ns.RecipeDetail_Waypoint(npc)
-    return ns.Map_TomTom(ns.RecipeDB_NpcLocation(npc.id), npc.name)
+    return ns.Map_GoTo(ns.RecipeDB_NpcLocation(npc.id), npc.name, IsShiftKeyDown and IsShiftKeyDown() or false)
+end
+
+-- What the waypoint icon says: the tooltip's title and a hint under it (asked when the mouse is over it: Navegao may come or go).
+function ns.RecipeDetail_WaypointTooltip()
+    if ns.Map_HasNavegao() then return L["Navigate there with Navegao!!"], L["Shift-click: add it to the route"] end
+    return L["Set a TomTom waypoint"]
 end
 
 -- Opens the world map on the NPC; false when its location is missing.
@@ -321,7 +328,7 @@ local function newNpc()
     row.text:SetJustifyH("LEFT")
     row.text:SetJustifyV("TOP")
     row.text:SetWordWrap(true)
-    row.tomButton = ns.IconButton_Create(row, "pointer", L["Set a TomTom waypoint"], function(npc) return ns.RecipeDetail_Waypoint(npc) end)
+    row.tomButton = ns.IconButton_Create(row, "pointer", ns.RecipeDetail_WaypointTooltip, function(npc) return ns.RecipeDetail_Waypoint(npc) end)
     row.mapButton = ns.IconButton_Create(row, "map", L["View on map"], function(npc) return ns.RecipeDetail_ViewOnMap(npc) end)
     -- a quest of Completao!!'s: its icon opens the quest there
     row.questButton = ns.IconButton_Create(row, "quest", L["View Quest"], function(npc) return ns.Quests_Show(npc.questID) end)
@@ -334,7 +341,7 @@ local function npcRow(y, npc, indent)
     local row = acquire("npc", newNpc)
     local x = indent or 14
     local spot = npc.id and ns.RecipeDB_NpcLocation(npc.id)
-    local withTomTom = spot and ns.Map_HasTomTom()
+    local withTomTom = spot and ns.Map_CanGuide()
     local quest = npc.questID and ns.Quests_Known(npc.questID)
     row:ClearAllPoints()
     row:SetPoint("TOPLEFT", panel.child, "TOPLEFT", x, -y)

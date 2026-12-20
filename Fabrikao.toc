@@ -10,7 +10,7 @@
 ## Version: 0.9.1
 ## X-License: GPL-3.0
 ## IconTexture: Interface\AddOns\Fabrikao\Icons\Fabrikao.png
-## OptionalDeps: Embolsao, Auctionator, Completao
+## OptionalDeps: Embolsao, Auctionator, Completao, Navegao
 ## SavedVariables: FabrikaoDB
 ## SavedVariablesPerCharacter: FabrikaoCharDB
 ## X-Curse-Project-ID: 1733457

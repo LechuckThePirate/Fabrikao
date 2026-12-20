@@ -3,7 +3,7 @@ local L = ns.L
 
 -- Preferences window (opened with the main window's gear). Basic settings, in ns.char: per character or shared by
 -- the account, depending on the first checkbox, as in the other addons.
-local WIDTH, HEIGHT = 360, 556
+local WIDTH, HEIGHT = 360, 586
 local LABEL_W = WIDTH - 48 - 16 -- a checkbox's text: from after the box (x = 48) to the window's right margin
 local prefs
 
@@ -178,19 +178,55 @@ local function create()
         if installed then prefs.altsCheck.label:SetTextColor(1, 1, 1) else prefs.altsCheck.label:SetTextColor(0.5, 0.5, 0.5) end
     end
 
+    -- Distance units (as in Completao!!): automatic by the server's region (meters outside the US, yards in it), or one forced. In
+    -- the game a click opens a menu with a radio each; without the menus it goes to the next one.
+    do
+        local UNITS = { { value = nil, name = L["Automatic"] }, { value = "m", name = L["Meters"] }, { value = "yd", name = L["Yards"] } }
+        local function label()
+            local shown = L["Automatic"]
+            for _, u in ipairs(UNITS) do
+                if u.value and u.value == ns.char.distanceUnit then shown = u.name end
+            end
+            if not ns.char.distanceUnit then shown = shown .. " (" .. (ns.Map_UseMetric() and L["Meters"] or L["Yards"]) .. ")" end
+            return L["Distance units: %s"]:format(shown)
+        end
+        local unitButton
+        local function pick(value)
+            ns.char.distanceUnit = value
+            unitButton:SetText(label())
+            if ns.UI_ApplySettings then ns.UI_ApplySettings() end -- the distances shown beside the trainers and vendors
+        end
+        unitButton = makeButton(prefs, -344, "", function(self)
+            if MenuUtil and MenuUtil.CreateContextMenu then
+                MenuUtil.CreateContextMenu(self, function(_, root)
+                    for _, u in ipairs(UNITS) do
+                        root:CreateRadio(u.name, function() return ns.char.distanceUnit == u.value end, function() pick(u.value) end)
+                    end
+                end)
+                return
+            end
+            for i, u in ipairs(UNITS) do
+                if u.value == ns.char.distanceUnit then pick(UNITS[i % #UNITS + 1].value) return end
+            end
+            pick(nil)
+        end)
+        widgets[#widgets + 1] = { Refresh = function() unitButton:SetText(label()) end }
+        prefs.unitButton = unitButton
+    end
+
     local prices = prefs:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
-    prices:SetPoint("TOPLEFT", 24, -348)
+    prices:SetPoint("TOPLEFT", 24, -380)
     prices:SetWidth(WIDTH - 48)
     prices:SetJustifyH("LEFT")
     prefs.prices = prices
 
-    makeButton(prefs, -402, L["Reset window position and size"], function() ns.UI_ResetWindow() end)
-    makeButton(prefs, -432, L["Reset filters"], function() ns.UI_ResetFilters() end)
-    makeButton(prefs, -462, L["Restore default preferences"], function()
+    makeButton(prefs, -432, L["Reset window position and size"], function() ns.UI_ResetWindow() end)
+    makeButton(prefs, -462, L["Reset filters"], function() ns.UI_ResetFilters() end)
+    makeButton(prefs, -492, L["Restore default preferences"], function()
         ns.ResetSettings()
         refreshAll()
     end)
-    makeButton(prefs, -492, L["What's new"], function() ns.Welcome_Show() end)
+    makeButton(prefs, -522, L["What's new"], function() ns.Welcome_Show() end)
 
     prefs:SetScript("OnShow", function()
         refreshAll()

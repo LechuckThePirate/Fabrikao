@@ -285,6 +285,24 @@ describe("Recipe detail", function()
             assert.are.equal(1, #waypoints)
         end)
 
+        it("with Navegao!! (and no TomTom) the same button plans a route; shift-click adds a stop", function()
+            local calls = {}
+            _G.NavegaoAPI = {
+                NavigateTo = function(_, _, _, title) calls[#calls + 1] = "to " .. title return true end,
+                AddStop = function(_, _, _, title) calls[#calls + 1] = "stop " .. title return true end,
+            }
+            click(recipeRow("Flask of the Titans"))
+            local ids, found = buttons("pointer")
+            assert.are.same({ 1, 9, 10, 20 }, ids)
+            assert.are.equal("Navigate there with Navegao!!", (ns.RecipeDetail_WaypointTooltip()))
+            click(found[1])
+            WowMock.shift = true
+            click(found[1])
+            WowMock.shift = false
+            _G.NavegaoAPI = nil
+            assert.are.same({ "to " .. found[1].npc.name, "stop " .. found[1].npc.name }, calls)
+        end)
+
         it("and a Map button too, with or without TomTom", function()
             click(recipeRow("Flask of the Titans"))
             assert.are.same({ 1, 9, 10, 20 }, (buttons("map")))
