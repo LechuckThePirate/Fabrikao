@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 - New: works with Navegao!! (optional): the waypoint icon of a trainer, vendor or creature plans a route there, flights and hearthstone included; shift-click adds it as one more stop. Without Navegao it sets the TomTom waypoint as before.
 - New: "Distance units" in the preferences, as in Completao!!: automatic (meters, except yards on US servers), or meters or yards always. Before, it went by the game's language only.

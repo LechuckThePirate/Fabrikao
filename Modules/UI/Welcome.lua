@@ -23,8 +23,10 @@ local CHANGELOG_BOTTOM = 56 + SIBLINGS_HEIGHT
 -- Mirrors the latest entry in CHANGELOG.md -- update this alongside it (and the version bump) on every release; shown as-is,
 -- scrollable, in the window below.
 local LATEST_CHANGELOG_TEXT = table.concat({
-    "- Fix: on WoW Forever, \"Consolidate alts\" puts all your characters together again, each once: since the game " ..
-        "stopped giving the realm name, it left out the alts that had not logged in since and could list one twice.",
+    "- New: works with Navegao!! (optional): the waypoint icon of a trainer, vendor or creature plans a route there; " ..
+        "shift-click adds it as one more stop. Without Navegao it sets the TomTom waypoint as before.",
+    "- New: \"Distance units\" in the preferences: automatic (meters, except yards on US servers), or meters or yards always.",
+    "- Fix: on WoW Forever, Blinding Powder is listed again in the rogue's Poisons, and its Craft button makes it.",
 }, "\n")
 
 local welcomeFrame
