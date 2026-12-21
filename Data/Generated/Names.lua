@@ -312,6 +312,7 @@ ns.OBJECT_NAMES = {
         ["Kolkar's Booty"] = "콜카르 노획물 궤짝",
         ["Kolkars' Booty"] = "콜카르 노획물 궤짝",
         ["Large Battered Chest"] = "찌그러진 대형 궤짝",
+        ["Large Chunk of Amber"] = "커다란 호박석 덩어리",
         ["Large Iron Bound Chest"] = "큰 철제 궤짝",
         ["Large Mithril Bound Chest"] = "큰 미스릴 궤짝",
         ["Large Solid Chest"] = "크고 단단한 궤짝",
