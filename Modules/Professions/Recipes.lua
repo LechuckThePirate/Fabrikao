@@ -2,8 +2,8 @@ local _, ns = ...
 
 -- Recipes of a profession for the window's lists. The list comes from the addon's own data (every recipe of the
 -- profession) and "known" from the spell book, so it needs no trade skill window. When the player happens to
--- have that profession's window open, its live answer (C_TradeSkillUI) is used instead, which also knows what
--- the data doesn't. Everything works on plain tables: the list, the search and the "how many can I make"
+-- have that profession's window open, its live answer (C_TradeSkillUI) goes first, which also knows what the
+-- data doesn't, and the data adds the recipes the window leaves out. Everything works on plain tables: the list, the search and the "how many can I make"
 -- counts (from the bags).
 
 local BASIC_REAGENT = (Enum and Enum.CraftingReagentType and Enum.CraftingReagentType.Basic) or 1
@@ -87,9 +87,11 @@ function ns.Recipes_Read(skillLine, name)
     if T.SetShowUnlearned then T.SetShowUnlearned(true) end
 
     local copy = { skillLine = skillLine, known = {}, unknown = {}, sources = {}, categories = {} }
+    copy.higherRanks = {} -- (the ranks left out, for completeFromData)
     local seen = {}
     for _, id in ipairs(T.GetFilteredRecipeIDs and T.GetFilteredRecipeIDs() or {}) do
         local info = T.GetRecipeInfo(id)
+        if info and info.previousRecipeID then copy.higherRanks[info.recipeID or id] = true end
         -- a recipe with several ranks is one entry: the first rank
         if info and info.name and not info.previousRecipeID and not seen[info.recipeID or id]
                 and (name or not T.IsRecipeInSkillLine or T.IsRecipeInSkillLine(id, skillLine)) then
@@ -479,13 +481,36 @@ function ns.Recipes_LiveAllowed()
     return not (ns.Consolidated and ns.Consolidated())
 end
 
--- A profession's recipes: callback(copy) at once. The live answer of the game's window if that profession's is open,
--- else the data's (always the data's for the whole account, see ns.Recipes_LiveAllowed).
+-- Adds to the live copy the recipes of the data the game's window did not list: it may leave out the ones not known, and its own
+-- search and filters cut the list too. What the window does say of a recipe stays.
+local function completeFromData(copy, rank)
+    local listed = {}
+    for _, group in ipairs({ "known", "unknown" }) do
+        for _, recipe in ipairs(copy[group]) do listed[recipe.id] = true end
+    end
+    local data = ns.Recipes_FromData(copy.skillLine, rank)
+    for _, group in ipairs({ "known", "unknown" }) do
+        for _, recipe in ipairs(data[group]) do
+            if not listed[recipe.id] and not copy.higherRanks[recipe.id] then
+                copy[group][#copy[group] + 1] = recipe
+                if recipe.sourceType then copy.sources[recipe.sourceType] = true end
+                if recipe.category then copy.categories[recipe.category] = true end
+            end
+        end
+    end
+    table.sort(copy.known, sortKnown)
+    table.sort(copy.unknown, sortUnknown)
+    return copy
+end
+
+-- A profession's recipes: callback(copy) at once. The live answer of the game's window if that profession's is open, completed with
+-- the data's, else the data's alone (always the data's for the whole account, see ns.Recipes_LiveAllowed).
 -- opts: { name = the profession's name, rank = the character's skill }
 function ns.Recipes_Request(skillLine, callback, opts)
     opts = opts or {}
     local other = not ns.Recipes_LiveAllowed()
-    local copy = (not other and ns.Recipes_Read(skillLine, opts.name)) or ns.Recipes_FromData(skillLine, opts.rank)
+    local live = not other and ns.Recipes_Read(skillLine, opts.name)
+    local copy = live and completeFromData(live, opts.rank) or ns.Recipes_FromData(skillLine, opts.rank)
     copy.rank = opts.rank
     if not other then cache[skillLine] = copy end
     callback(copy)

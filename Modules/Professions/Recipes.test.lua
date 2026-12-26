@@ -395,6 +395,32 @@ describe("Recipes", function()
             assert.are.same({ "Live recipe" }, names(got.known))
         end)
 
+        it("adds the recipes of the data the open window leaves out: they can be learned", function()
+            known[1], known[2] = true, true
+            game.recipes = { [1] = recipe("Elixir of Wisdom", { learned = true, difficulty = 1 }) } -- (only one, as if it had a search typed)
+            openAndReady(171)
+            local got
+            ns.Recipes_Request(171, function(copy) got = copy end, { name = "Alchemy", rank = 235 })
+            assert.are.same({ "Elixir of Wisdom", "Healing Potion" }, names(got.known))
+            assert.are.equal(1, got.known[1].difficulty) -- (the window's answer stays)
+            assert.are.same({ "Elixir of Giants", "Flask of the Titans" }, names(got.unknown))
+            assert.is_true(got.sources[2] and got.sources[4])
+            local rows = ns.Recipes_Rows(got, { known = true, unknown = true, skill = "learnable" })
+            assert.are.equal(2, #rows) -- (the header and the one that skill 235 reaches)
+            assert.are.equal("Elixir of Giants", rows[2].recipe.name)
+        end)
+
+        it("does not add back the higher ranks of a recipe of the window", function()
+            game.recipes = {
+                [1] = recipe("Elixir of Wisdom", { learned = true, difficulty = 1 }),
+                [2] = recipe("Elixir of Wisdom", { learned = false, previous = 1 }),
+            }
+            openAndReady(171)
+            local got
+            ns.Recipes_Request(171, function(copy) got = copy end, { rank = 10 })
+            assert.are.same({ "Elixir of Giants", "Flask of the Titans" }, names(got.unknown))
+        end)
+
         it("remembers the last copy", function()
             local got
             ns.Recipes_Request(171, function(copy) got = copy end)

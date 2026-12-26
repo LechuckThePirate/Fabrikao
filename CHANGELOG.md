@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: with the game's profession window open, a profession's list showed only the recipes that window gave, so "Learnable now" could come out empty. The recipes it leaves out are now added from the addon's own data.
+
 ## 0.10.0
 
 - New: works with Navegao!! (optional): the waypoint icon of a trainer, vendor or creature plans a route there, flights and hearthstone included; shift-click adds it as one more stop. Without Navegao it sets the TomTom waypoint as before.

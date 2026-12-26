@@ -134,7 +134,7 @@ Forever runs on the retail engine: professions use `GetProfessions()` / `GetProf
 window with tabs (K key)**, not one window each, and neither `C_TradeSkillUI.OpenTradeSkill` nor casting the profession spell from an
 addon opened anything (no `TRADE_SKILL_*` event ever arrived), so the addon never opens it: the recipe lists come from the data and
 "known" from `C_SpellBook.IsSpellKnown` / `IsPlayerSpell`; `C_TradeSkillUI` (`GetFilteredRecipeIDs`, `GetRecipeInfo`...) is only read when
-the player has that profession's tab open. The game's own UI code for Forever (to check anything about the API) is the `forever` branch of
+the player has that profession's tab open, and the data adds the recipes it leaves out (the ones not known, or cut by its search and filters). The game's own UI code for Forever (to check anything about the API) is the `forever` branch of
 https://github.com/Gethe/wow-ui-source (`Interface/AddOns/Blizzard_Professions*`, `Blizzard_APIDocumentationGenerated`). Anything the docs
 don't settle is verified in game with `/fab probe`.
 
