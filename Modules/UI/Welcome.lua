@@ -23,10 +23,9 @@ local CHANGELOG_BOTTOM = 56 + SIBLINGS_HEIGHT
 -- Mirrors the latest entry in CHANGELOG.md -- update this alongside it (and the version bump) on every release; shown as-is,
 -- scrollable, in the window below.
 local LATEST_CHANGELOG_TEXT = table.concat({
-    "- New: works with Navegao!! (optional): the waypoint icon of a trainer, vendor or creature plans a route there; " ..
-        "shift-click adds it as one more stop. Without Navegao it sets the TomTom waypoint as before.",
-    "- New: \"Distance units\" in the preferences: automatic (meters, except yards on US servers), or meters or yards always.",
-    "- Fix: on WoW Forever, Blinding Powder is listed again in the rogue's Poisons, and its Craft button makes it.",
+    "- Fix: with the game's profession window open, a profession's list could miss recipes and \"Learnable now\" could come out empty.",
+    "- Fix: on Classic Era and TBC Anniversary, the vendors of Leaded Vial (and of Heavy Stock, on Classic Era) were listed as " ..
+        "creatures that drop it.",
 }, "\n")
 
 local welcomeFrame

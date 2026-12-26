@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.10.1
 
 - Fix: with the game's profession window open, a profession's list showed only the recipes that window gave, so "Learnable now" could come out empty. The recipes it leaves out are now added from the addon's own data.
+- Fix: on Classic Era and TBC Anniversary, the vendors of Leaded Vial (and of Heavy Stock, on Classic Era) were listed as creatures that drop it.
 
 ## 0.10.0
 
