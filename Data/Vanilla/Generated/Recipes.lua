@@ -14,7 +14,7 @@ local _, ns = ...
 -- npcs[npcID] = { map id, x, y } where a vendor or trainer stands (x and y in percent of the map), for waypoints
 -- source codes: 1 crafted, 2 drop, 3 PvP, 4 quest, 5 vendor, 6 trainer, 16 gathered, 21 salvaged
 ns.RECIPE_DATA = {
-    generated = "2026-12-21",
+    generated = "2026-12-28",
     recipes = {
         [818] = {s=185,n="Basic Campfire",m={{4470,1}},c={1,25,50,75}},
         [2149] = {s=165,n="Handstitched Leather Boots",p={2302,1,1},m={{2318,2},{2320,1}},c={1,40,55,70}},
@@ -2931,7 +2931,7 @@ ns.RECIPE_DATA = {
         [9060] = {d={{id=14224,n="7:XT",z={3},lo=41,hi=41,pm=303}},c={{s=164,n="Inlaid Mithril Cylinder",i=11454}}},
         [9061] = {d={{id=13416,n="Stormpike Shredder Unit",lo=60,hi=60,pm=1904},{id=14224,n="7:XT",z={3},lo=41,hi=41,pm=232},{id=8447,n="Clunk",z={51},lo=48,hi=48,pm=125}},c={{s=171,n="Goblin Rocket Fuel",i=11456}}},
         [9210] = {c={{s=171,n="Ghost Dye",i=11473}}},
-        [9224] = {d={{id=2647,n="Vilebranch Soul Eater",z={47},lo=49,hi=50},{id=5988,n="Scorpok Stinger",z={4},lo=50,hi=51},{id=8598,n="Frenzied Plaguehound",z={139},lo=57,hi=58},{id=8912,n="Twilight's Hammer Torturer",z={1585},lo=50,hi=51},{id=9240,n="Smolderthorn Shadow Priest",z={1583},lo=55,hi=56},{id=10469,n="Scholomance Adept",z={2057},lo=58,hi=59},{id=11738,n="Sand Skitterer",z={1377},lo=55,hi=56}},c={{s=171,n="Elixir of Demonslaying",i=11477}}},
+        [9224] = {c={{s=171,n="Elixir of Demonslaying",i=11477}}},
         [9260] = {v={{id=14322,n="Stomper Kreeg",z={10022},g=1600}},d={{id=2546,n="Fleet Master Firallon",z={33},lo=48,hi=48,pm=928},{id=7901,n="Treasure Hunting Swashbuckler",z={440},lo=44,hi=45,pm=755},{id=7856,n="Southsea Freebooter",z={440},lo=44,hi=45,pm=680},{id=7855,n="Southsea Pirate",z={440},lo=44,hi=45,pm=679},{id=7857,n="Southsea Dock Worker",z={440},lo=44,hi=45,pm=676},{id=7899,n="Treasure Hunting Pirate",z={440},lo=44,hi=45,pm=674},{id=1565,n="Bloodsail Sea Dog",z={33},lo=43,hi=45,pm=668},{id=4505,n="Bloodsail Deckhand",z={33},lo=43,hi=44,pm=667}}},
         [9262] = {g={{n="Small Thorium Vein",z={4,28,46,361}},{n="Mithril Deposit",z={3,4,8,361}},{n="Ooze Covered Mithril Deposit",z={357,400}},{n="Ooze Covered Thorium Vein",z={357,490}},{n="Dark Iron Deposit",z={46,51,1585}}}},
         [10026] = {c={{s=197,n="Black Mageweave Boots",i=12073}}},
@@ -4421,7 +4421,7 @@ ns.RECIPE_DATA = {
         [12246] = {1443,40.5,79.3},
         [12262] = {1423,23.5,22.2},
         [12320] = {1413,48.3,18.9},
-        [12339] = {1423,72.2,78.9},
+        [12339] = {1423,59.2,38.5},
         [12340] = {1443,23.3,72.9},
         [12396] = {1419,38,69.2},
         [12431] = {1421,59.5,7.6},
